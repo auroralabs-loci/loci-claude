@@ -1,17 +1,6 @@
 {
-  "version": 9,
+  "version": 10,
   "shared": {
-    "status": {
-      "pass": "PASS",
-      "caution": "CAUTION",
-      "fail": "FAIL"
-    },
-    "incomplete": "INCOMPLETE",
-    "icons": {
-      "pass": "✅",
-      "caution": "🔶",
-      "fail": "❌"
-    },
     "assessment": {
       "agent_flagged": {
         "display": "Needs attention",
@@ -25,31 +14,18 @@
         "display": "As reported",
         "means": "You read the row and the run gives you nothing to judge it on. No reasoning needed."
       }
-    },
+    }
+  },
+  "ci": {
+    "heading": "### Contract catches and checks",
     "columns": [
       "ENTRY",
       "FUNCTION",
       "BEFORE",
       "AFTER",
-      "STATUS",
-      "AGENT ASSESSMENT",
+      "SEVERITY",
       "NOTE"
-    ]
-  },
-  "ci": {
-    "heading": "### Performance contract",
-    "entry": {
-      "worst_path_time": "Performance (Worst-Path)",
-      "stack_depth": "Stack (Depth)",
-      "stack_frame_size": "Stack (Frame)",
-      "recursion_cycles": "Safety (Recursion)",
-      "indirect_calls": "Safety (Indirect Calls)",
-      "unknown_callees": "Safety (Unknown Callees)",
-      "rom_size": "Memory (ROM)",
-      "ram_size": "Memory (RAM)"
-    },
-    "verdict_line": "Verdict: **{word}** — {cause}",
-    "judged_count": "({judged} of {total} judged)",
+    ],
     "in_binary": "{function} in {binary}",
     "whole_binary": "{binary} (elf)",
     "linked_binaries": "the linked binaries",
@@ -61,7 +37,7 @@
       "check_too_large": "Contract check did not run: the contract and the PR's functions make too many rows.",
       "timeout": "Contract check did not run: it ran out of time."
     },
-    "not_judged": "bound not judged",
+    "nothing_judged": "Nothing in this pull request was judged against a contract entry.",
     "not_judged_because": {
       "min_not_judged": "a minimum is not judged on a figure that may count a loop once",
       "new_function": "no base figure, the function is new in this PR",
@@ -74,12 +50,6 @@
       "bound_unparseable": "the bound cannot be read",
       "kind_unknown": "the bound's kind cannot be judged",
       "analysis_failed": "the cloud analysis has no worst-path figure"
-    },
-    "loop_minimum": {
-      "head": "each loop counted once",
-      "base": "the base counts each loop once",
-      "head_no_graph": "no control flow graph, so a loop cannot be ruled out",
-      "base_no_graph": "no base control flow graph, so a loop cannot be ruled out"
     },
     "failures": {
       "no_cloud_figure": "the cloud analysis has no worst-path figure",
@@ -102,60 +72,19 @@
       "linked_symbols_unread": "the symbol table of the linked binary could not be read"
     },
     "not_judged_fallback": "it could not be judged",
-    "agent_cause": "agent: {cause}",
-    "assessment_not_run": "Agent assessment did not run: every row stands as the contract check gave it.",
-    "min_not_judged": "its minimum is not judged",
-    "carried": "PASS kept",
-    "any_function": "an entry that names no function",
-    "depth_minimum": "the depth is a minimum",
-    "base_depth_minimum": "the base's depth is a minimum",
-    "minimum_new": "a minimum the base did not have",
-    "minimum_as_before": "a minimum, as before",
-    "status_lower_bound": "{word} (lower bound)",
-    "unbounded_note": "no entry bounds this function",
-    "grew_notes": {
-      "stack_depth": "no entry bounds this stack, which grew",
-      "indirect_calls": "no entry bounds indirect calls, and one is new",
-      "recursion_cycles": "no entry bounds recursion, and a cycle is new",
-      "ram_size": "no entry bounds static RAM, which grew",
-      "rom_size": "no entry bounds ROM, and its read-only data grew"
-    },
-    "not_checked_note": "not checked against the contract",
-    "not_measured_note": "an entry names this function on something CI does not measure",
-    "rejected_note": "an entry names this function, but `loci contract lint` rejects that entry",
     "figures_are": "Figures are the cloud's predicted worst path through each function's own blocks only, callees excluded, with a loop counted once.",
     "linked_figures_are": "Stack, memory and structure figures come from the PR's linked base and head binaries; a stack depth past an indirect call, a recursion or an unknown callee is a minimum.",
     "bounds_from": "Bounds come from `.loci/contract.yaml` at the base commit.",
-    "not_under_contract": "Not under contract — {names}: no entry bounds these rows, so their STATUS is composed from the agent assessment beside it, not from a bound. `/loci:contract` adds one.",
-    "no_contract": "No contract in this repo — every STATUS above is composed from the agent assessment beside it, not from a bound. `/loci:contract` records the limits this project actually has, and the next review judges these figures against them.",
     "not_enforced_at": "Not enforced: entry {index}{function}; `loci contract lint` says why.",
     "not_enforced_somewhere": "Not enforced: one entry; `loci contract lint` says why.",
     "more_not_enforced": "… and {count} more entries not enforced.",
     "more_rows": "… and {count} more rows, in the detailed report.",
     "more_rows_not_shown": "… and {count} more rows not shown.",
-    "holds_on_modified": "{entry} {bound} holds on {count} {functions}",
     "not_touched": "{count} {entries} not touched by this pull request",
     "contract_entry": {
       "one": "contract entry",
       "several": "contract entries"
     },
-    "modified_function": {
-      "one": "modified function",
-      "several": "modified functions"
-    },
-    "causes": {
-      "holds": "every judged row holds",
-      "not_run": "the contract check did not run",
-      "no_figure": "a bounded function has no worst-path figure",
-      "no_linked_figure": "a bounded figure of the linked binaries could not be measured",
-      "nothing": "no bound could be judged",
-      "modified_cut": "not every function this pull request modified was listed, so not every bound on them was checked",
-      "raised": "raised by the agent's assessment"
-    },
-    "cause_carried": "every judged row holds; {function} was in the caution band on the base already",
-    "cause_lower_bound": "{function}, lower bound: {cause}",
-    "cause_as_before": "every judged row holds; {function} is a minimum, as before: {cause}",
-    "cause_no_bound": "{function}: raised by the agent's assessment; no contract covers its {entry}",
     "not_judged_prefix": "Not judged: ",
     "not_judged_line": {
       "min_not_judged": [
@@ -248,40 +177,10 @@
         "text rules",
         "CI cannot measure"
       ],
-      "as_reported": [
-        "modified function",
-        "modified functions",
-        "no entry bounds, which the agent gave no assessment of"
-      ],
-      "not_checked": [
-        "modified function",
-        "modified functions",
-        "not checked against the contract, which the agent gave no assessment of"
-      ],
-      "named_not_measured": [
-        "modified function",
-        "modified functions",
-        "an entry names on something CI does not measure, which the agent gave no assessment of"
-      ],
-      "named_rejected": [
-        "modified function",
-        "modified functions",
-        "only a rejected entry names, which the agent gave no assessment of"
-      ],
-      "beyond_top": [
-        "modified function",
-        "modified functions",
-        "beyond the review's top functions, which the agent gave no assessment of"
-      ],
       "modified_cut": [
         "modified function",
         "modified functions",
         "left out of the list the contract was checked on"
-      ],
-      "grew": [
-        "figure",
-        "figures",
-        "of the linked binaries that grew, which no entry bounds and the agent gave no assessment of"
       ],
       "not_measured": [
         "bound",
