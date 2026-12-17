@@ -1,5 +1,5 @@
 {
-  "version": 10,
+  "version": 11,
   "shared": {
     "assessment": {
       "agent_flagged": {
@@ -29,7 +29,7 @@
     "in_binary": "{function} in {binary}",
     "whole_binary": "{binary} (elf)",
     "linked_binaries": "the linked binaries",
-    "and_more": "{names} and {count} more",
+    "every_function": "every function",
     "not_run": "Contract check did not run.",
     "not_run_because": {
       "contract_invalid": "Contract check did not run: the contract file could not be read; run `loci contract lint`.",
@@ -50,6 +50,15 @@
       "bound_unparseable": "the bound cannot be read",
       "kind_unknown": "the bound's kind cannot be judged",
       "analysis_failed": "the cloud analysis has no worst-path figure"
+    },
+    "not_checked_because": {
+      "signal": "CI does not measure this signal",
+      "path": "CI predicts worst paths, not the path this entry names",
+      "unscoped": "CI was not given the modified functions this entry is judged on",
+      "text_only": "text-only entry, which CI cannot measure",
+      "not_enforced": "rejected by `loci contract lint`",
+      "no_measurement": "no function of this name in the analysed binaries",
+      "modified_cut": "not every modified function was listed"
     },
     "failures": {
       "no_cloud_figure": "the cloud analysis has no worst-path figure",
@@ -75,124 +84,22 @@
     "figures_are": "Figures are the cloud's predicted worst path through each function's own blocks only, callees excluded, with a loop counted once.",
     "linked_figures_are": "Stack, memory and structure figures come from the PR's linked base and head binaries; a stack depth past an indirect call, a recursion or an unknown callee is a minimum.",
     "bounds_from": "Bounds come from `.loci/contract.yaml` at the base commit.",
-    "not_enforced_at": "Not enforced: entry {index}{function}; `loci contract lint` says why.",
-    "not_enforced_somewhere": "Not enforced: one entry; `loci contract lint` says why.",
-    "more_not_enforced": "… and {count} more entries not enforced.",
     "more_rows": "… and {count} more rows, in the detailed report.",
     "more_rows_not_shown": "… and {count} more rows not shown.",
+    "not_checked_heading": "#### Not checked by LOCI",
+    "more_not_checked": "… and {count} more not checked, in the detailed report.",
+    "more_not_checked_not_shown": "… and {count} more not checked.",
+    "outside_heading": "#### Changed functions outside the contract",
+    "outside_columns": [
+      "FUNCTION",
+      "BEFORE",
+      "AFTER"
+    ],
+    "more_outside": "… and {count} more changed functions outside the contract.",
     "not_touched": "{count} {entries} not touched by this pull request",
     "contract_entry": {
       "one": "contract entry",
       "several": "contract entries"
-    },
-    "not_judged_prefix": "Not judged: ",
-    "not_judged_line": {
-      "min_not_judged": [
-        "minimum",
-        "minimums",
-        "CI does not judge on a figure that may count a loop once"
-      ],
-      "new_function": [
-        "regression",
-        "regressions",
-        "with no base figure"
-      ],
-      "no_base_version": [
-        "regression",
-        "regressions",
-        "with no base figure"
-      ],
-      "base_analysis_failed": [
-        "regression",
-        "regressions",
-        "with no base figure"
-      ],
-      "no_baseline": [
-        "regression",
-        "regressions",
-        "with no base figure"
-      ],
-      "baseline_zero": [
-        "regression",
-        "regressions",
-        "on a zero base figure"
-      ],
-      "no_figure": [
-        "bound",
-        "bounds",
-        "with no figure"
-      ],
-      "unit_mismatch": [
-        "bound",
-        "bounds",
-        "in a unit the figure is not in"
-      ],
-      "bound_unparseable": [
-        "bound",
-        "bounds",
-        "that cannot be read"
-      ],
-      "kind_unknown": [
-        "bound",
-        "bounds",
-        "of a kind CI cannot judge"
-      ],
-      "analysis_failed": [
-        "bound",
-        "bounds",
-        "on a function with no cloud figure"
-      ],
-      "linked_failed": [
-        "bound",
-        "bounds",
-        "on a linked binary CI could not measure"
-      ],
-      "no_measurement": [
-        "bound",
-        "bounds",
-        "on a function not found in the analysed binaries"
-      ],
-      "signal": [
-        "bound",
-        "bounds",
-        "on something CI does not measure"
-      ],
-      "path": [
-        "bound",
-        "bounds",
-        "on something CI does not measure"
-      ],
-      "unscoped": [
-        "bound",
-        "bounds",
-        "on something CI does not measure"
-      ],
-      "not_enforced": [
-        "entry",
-        "entries",
-        "rejected by `loci contract lint`"
-      ],
-      "text_only": [
-        "text rule",
-        "text rules",
-        "CI cannot measure"
-      ],
-      "modified_cut": [
-        "modified function",
-        "modified functions",
-        "left out of the list the contract was checked on"
-      ],
-      "not_measured": [
-        "bound",
-        "bounds",
-        "on something CI does not measure"
-      ],
-      "unknown": [
-        "bound",
-        "bounds",
-        "that could not be judged"
-      ]
-    },
-    "more_not_judged": "and {count} more"
+    }
   }
 }

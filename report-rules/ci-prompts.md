@@ -13,10 +13,10 @@ the keys of the rows it sends. A backtick-quoted key in `rows-brief` must be one
 pull request", "the base", never "this turn" or a command for the model to run.
 
 The agent refuses a `words.json` whose words break its table or its escaping, and then does not start: each word is
-one line with no `|`, no backslash, no link (no `[`, `]`, `://` or `www.`), `<` or `@`; only the heading starts with
+one line with no `|`, no backslash, no link (no `[`, `]`, `://` or `www.`), `<` or `@`; only the headings start with
 `#`, and none with `~`, `>` or a space; a backtick pair holds fixed text only, never a `{slot}`; each slot is there
-exactly once; table words are at most 40 characters, the reasons in `not_judged_because` and `failures` at most
-80, other sentences at most 300. The prompt rules below hold no backslash, link, `<` or `@` either.
+exactly once; table words are at most 40 characters, the reasons in `not_judged_because`, `not_checked_because` and
+`failures` at most 80, other sentences at most 300. The prompt rules below hold no backslash, link, `<` or `@` either.
 `tests/unit/test_report_rules.py` checks the line, `|`, backslash, link, line-start and backtick rules here too.
 
 The CI comment shows no row word and no run verdict. The CLI still composes them, `loci contract compose` in CI as
@@ -30,9 +30,10 @@ across it, stops the agent at start-up.
 
 The contract section above the report lists each function a contract entry judged in this pull request, if any,
 with the entry's signal, the figure on the base and in this pull request, the entry's severity and the author's note;
-otherwise it says the check did not run or judged nothing. It states no verdict and no pass or fail, and neither do
-you: do not state a verdict for the pull request or the contract, and do not say that a function passed, failed,
-breached or held a contract bound. Describe what changed and why.
+otherwise it says the check did not run or judged nothing. It then lists the contract entries it did not check, with
+the reason, and the changed functions no entry covers. It states no verdict and no pass or fail, and neither do you:
+do not state a verdict for the pull request or the contract, and do not say that a function passed, failed, breached
+or held a contract bound. Describe what changed and why.
 
 ## rows-brief
 
